@@ -1,0 +1,45 @@
+<div class="bg-white">
+  <div class="relative isolate px-6 pt-14 lg:px-8">
+    <div class="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">Foody</h1>
+        <p class="mt-6 text-lg leading-8 text-gray-600">Order food from your favorite restaurants and get it delivered to your doorstep.</p>
+        <div class="mt-10 flex items-center justify-center gap-x-6">
+          <% if user_signed_in? %>
+            <%= link_to "Browse Restaurants", restaurants_path, class: "rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" %>
+          <% else %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" %>
+            <%= link_to "Log In", new_user_session_path, class: "text-sm font-semibold leading-6 text-gray-900 ml-4" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <% if @restaurants&.any? %>
+    <div class="bg-gray-100 py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Featured Restaurants</h2>
+        <div class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+          <% @restaurants.each do |restaurant| %>
+            <div class="group relative bg-white rounded-lg shadow-md overflow-hidden">
+              <% if restaurant.logo.attached? %>
+                <%= image_tag restaurant.logo, class: "h-48 w-full object-cover" %>
+              <% else %>
+                <div class="h-48 w-full bg-gray-200 flex items-center justify-center">
+                  <span class="text-gray-500">No image</span>
+                </div>
+              <% end %>
+              <div class="p-4">
+                <h3 class="text-lg font-medium text-gray-900"><%= restaurant.name %></h3>
+                <p class="mt-1 text-sm text-gray-500"><%= restaurant.category %></p>
+                <p class="mt-1 text-sm text-gray-500 truncate"><%= restaurant.address %></p>
+                <%= link_to "View Menu", restaurant_path(restaurant), class: "mt-4 inline-block rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

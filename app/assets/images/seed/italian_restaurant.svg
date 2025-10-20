@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" fill="#e4e4e4"/>
+  <text x="150" y="100" font-family="Arial" font-size="24" text-anchor="middle" fill="#333">Italian Restaurant</text>
+  <path d="M120,130 C120,80 180,80 180,130" stroke="#c00" stroke-width="3" fill="none"/>
+  <circle cx="150" cy="90" r="15" fill="#c00"/>
+  <rect x="110" y="130" width="80" height="10" fill="#c00"/>
+</svg>

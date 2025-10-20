@@ -1,0 +1,80 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">Order #<%= @order.id %></h1>
+      <span class="px-3 py-1 rounded-full text-sm font-semibold
+        <%= case @order.status
+            when 'pending' then 'bg-yellow-100 text-yellow-800'
+            when 'in_progress' then 'bg-blue-100 text-blue-800'
+            when 'completed' then 'bg-green-100 text-green-800'
+            when 'cancelled' then 'bg-red-100 text-red-800'
+            end %>">
+        <%= @order.status.humanize %>
+      </span>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div>
+        <h2 class="text-lg font-semibold mb-2">Order Details</h2>
+        <p><strong>Date:</strong> <%= @order.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+        <p><strong>Total:</strong> $<%= sprintf('%.2f', @order.total_amount) %></p>
+        <p><strong>Payment Method:</strong> <%= @order.payment_method.humanize %></p>
+      </div>
+      
+      <div>
+        <h2 class="text-lg font-semibold mb-2">Delivery Address</h2>
+        <p><%= @order.delivery_address %></p>
+      </div>
+    </div>
+    
+    <h2 class="text-lg font-semibold mb-4">Order Items</h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <% @order.order_items.each do |item| %>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <% if item.dish.image.attached? %>
+                    <%= image_tag item.dish.image, class: "h-10 w-10 rounded-full mr-3" %>
+                  <% else %>
+                    <div class="h-10 w-10 rounded-full bg-gray-200 mr-3 flex items-center justify-center">
+                      <span class="text-gray-500 text-xs">No img</span>
+                    </div>
+                  <% end %>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900"><%= item.dish.name %></div>
+                    <div class="text-sm text-gray-500"><%= item.dish.restaurant.name %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                $<%= sprintf('%.2f', item.unit_price) %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <%= item.quantity %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                $<%= sprintf('%.2f', item.subtotal) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="mt-6 flex justify-between">
+      <a href="<%= restaurants_path %>" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        Continue Shopping
+      </a>
+    </div>
+  </div>
+</div>

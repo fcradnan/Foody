@@ -1,0 +1,95 @@
+<div class="bg-white">
+  <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12 lg:max-w-7xl lg:px-8">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-2xl font-bold tracking-tight text-gray-900">All Restaurants</h2>
+      
+      <div class="flex items-center">
+        <form class="mr-4" action="<%= restaurants_path %>" method="get">
+          <div class="flex">
+            <input type="text" name="query" placeholder="Search restaurants..." class="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" value="<%= params[:query] %>">
+            <button type="submit" class="ml-2 rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+              Search
+            </button>
+          </div>
+        </form>
+        
+       <div>
+  <select name="category" id="category-filter" class="block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6" onchange="window.location.href='<%= restaurants_path %>?category=' + this.value">
+    <option value="">All Categories</option>
+    
+    <% @categories.each do |category| %>
+      <option value="<%= category %>" <%= 'selected' if params[:category] == category %>><%= category %></option>
+    <% end %>
+  </select>
+</div>
+
+
+        
+        <% if current_user&.restaurant_owner? %>
+          <%= link_to "Add Restaurant", new_restaurant_path, class: "text-lg font-medium text-gray-900 dark:text-white"%>
+        <% end %>
+        <br>
+
+          <%= link_to "Clear Filter", restaurants_path, class: "text-indigo-600 hover:text-indigo-900" %>
+      </div>
+    </div>
+    
+    <% if current_user&.restaurant_owner? && @my_restaurants.present? %>
+      <div class="mb-8">
+        <h3 class="text-xl font-bold mb-4">My Restaurants</h3>
+        <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+          <% @my_restaurants.each do |restaurant| %>
+            <div class="group relative">
+              <div class="w-full overflow-hidden rounded-lg bg-gray-200">
+                <% if restaurant.logo.attached? %>
+                  <%= image_tag url_for(restaurant.logo), class: "w-full h-auto object-cover object-center group-hover:opacity-75" %>
+                <% else %>
+                  <div class="h-full w-full flex items-center justify-center bg-gray-100">
+                    <span class="text-gray-400 text-xl">No Image</span>
+                  </div>
+                <% end %>
+              </div>
+              <h3 class="mt-4 text-lg font-medium text-gray-900"><%= restaurant.name %></h3>
+              <p class="mt-1 text-sm text-gray-500"><%= restaurant.category %></p>
+              <div class="mt-2 flex space-x-2">
+                <%= link_to "View", restaurant_path(restaurant), class: "text-indigo-600 hover:text-indigo-900" %>
+                <%= link_to "Edit", edit_restaurant_path(restaurant), class: "text-yellow-600 hover:text-yellow-900" %>
+                <%= link_to "Delete", restaurant_path(restaurant), method: :delete, data: { confirm: "Are you sure you want to delete this restaurant?" }, class: "text-red-600 hover:text-red-900" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      
+      <h3 class="text-xl font-bold mb-4">All Restaurants</h3>
+    <% end %>
+
+    <% if @restaurants.empty? %>
+      <div class="text-center py-12">
+        <h3 class="text-lg font-medium text-gray-900">No restaurants found</h3>
+        <p class="mt-1 text-sm text-gray-500">Try adjusting your search or filter to find what you're looking for.</p>
+      </div>
+    <% else %>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+        <% @restaurants.each do |restaurant| %>
+          <a href="<%= restaurant_path(restaurant) %>" class="group">
+            <div class="w-full overflow-hidden rounded-lg bg-gray-200">
+            <% if restaurant.logo.attached? %>
+              <%= image_tag url_for(restaurant.logo), class: "w-full h-auto object-cover object-center group-hover:opacity-75" %>
+            <% else %>
+              <div class="h-full w-full flex items-center justify-center bg-gray-100">
+                <span class="text-gray-400 text-xl">No Image</span>
+              </div>
+            <% end %>
+          </div>
+            <h3 class="mt-4 text-lg font-medium text-gray-900"><%= restaurant.name %></h3>
+            <p class="mt-1 text-sm text-gray-500"><%= restaurant.category %></p>
+            <p class="mt-1 text-sm text-gray-500"><%= restaurant.address %></p>
+          </a>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+
+</div>
