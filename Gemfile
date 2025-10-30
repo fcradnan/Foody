@@ -26,7 +26,7 @@ gem "tailwindcss-rails"
 # Image processing for Active Storage
 gem "image_processing", "~> 1.2"
 # Stripe for payment processing
-gem "stripe", "~> 8.0"
+gem "stripe", "~> 17.1"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
